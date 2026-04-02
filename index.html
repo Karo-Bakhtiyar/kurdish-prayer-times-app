@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="appTitle">کاتەکانی نوێژ</title>
+    <style>
+        @font-face {
+            font-family: 'Rabar_013';
+            src: url('Rabar_013.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        :root {
+            --bg-color: #022c22;
+            --bg-gradient: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary: #10b981;
+            --primary-glow: #34d399;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Rabar_013', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-glow);
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        select {
+            appearance: none;
+            background: var(--glass-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 2rem 0.5rem 1rem;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23f8fafc%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.7rem top 50%;
+            background-size: 0.65rem auto;
+            transition: border-color 0.3s;
+        }
+
+        select:hover {
+            border-color: var(--primary);
+        }
+
+        select option {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            filter: blur(80px);
+            opacity: 0.4;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .hero h2 {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero h2 span {
+            color: var(--primary-glow);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .timer {
+            font-size: 4rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            background: linear-gradient(to right, var(--text-main), var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+            margin: 0.5rem 0;
+            line-height: 1.1;
+        }
+        
+        .timer-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .dates {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .dates div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dates svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary);
+        }
+
+        .prayers {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .prayer-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            background: rgba(20, 20, 20, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prayer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        .prayer-card.active {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
+        }
+
+        .prayer-card.active::before {
+            background: var(--primary);
+        }
+
+        .prayer-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .prayer-time {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--primary-glow);
+        }
+        
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: opacity 0.5s ease;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(16, 185, 129, 0.2);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 data-i18n="appTitle">کاتەکانی نوێژ</h1>
+            <div class="controls">
+                <select id="dialect-select">
+                    <option value="sorani">سۆرانی</option>
+                    <option value="badini">بادینی</option>
+                </select>
+                <select id="city-select">
+                    <option value="Sulaymaniyah">سلێمانی</option>
+                    <option value="Erbil">هەولێر</option>
+                    <option value="Duhok">دهۆک</option>
+                    <option value="Kirkuk">کەرکووک</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Dates Display -->
+        <div class="dates glass">
+            <div>
+                <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,10.84 21.79,9.69 21.39,8.61L19.79,10.21C19.93,10.8 20,11.4 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.6,4 13.2,4.07 13.79,4.21L15.39,2.61C14.31,2.21 13.16,2 12,2M19,2L15,6V7.5L12.45,10.05C12.3,10 12.15,10 12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12C14,11.85 14,11.7 13.95,11.55L16.5,9H18L22,5H19V2M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12H16A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8V6Z"/></svg>
+                <span id="hijri-date">...</span>
+            </div>
+            <div>
+                <svg viewBox="0 0 24 24"><path d="M19,4H18V2H16V4H8V2H6V4H5C3.89,4 3,4.9 3,6V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V6A2,2 0 0,0 19,4M19,20H5V10H19V20M19,8H5V6H19V8M12,13H17V18H12V13Z"/></svg>
+                <span id="gregorian-date">...</span>
+            </div>
+        </div>
+
+        <!-- Next Prayer Hero -->
+        <main class="hero glass">
+            <h2><span data-i18n="nextPrayer">نوێژی داهاتوو</span>: <span id="next-prayer-name">...</span></h2>
+            <div class="timer" id="countdown-timer">00:00:00</div>
+            <div class="timer-label" data-i18n="timeLeft">ماوە بۆ بانگ</div>
+        </main>
+
+        <!-- Prayers Grid -->
+        <div class="prayers">
+            <div class="prayer-card glass" id="card-fajr">
+                <span class="prayer-name" data-i18n="fajr">بەیانی</span>
+                <span class="prayer-time" dir="ltr" id="time-fajr">--:--</span>
+            </div>
+            <div class="prayer-card glass" id="card-dhuhr">
+                <span class="prayer-name" data-i18n="dhuhr">نیوەڕۆ</span>
+                <span class="prayer-time" dir="ltr" id="time-dhuhr">--:--</span>
+            </div>
+            <div class="prayer-card glass" id="card-asr">
+                <span class="prayer-name" data-i18n="asr">عەسر</span>
+                <span class="prayer-time" dir="ltr" id="time-asr">--:--</span>
+            </div>
+            <div class="prayer-card glass" id="card-maghrib">
+                <span class="prayer-name" data-i18n="maghrib">مەغریب</span>
+                <span class="prayer-time" dir="ltr" id="time-maghrib">--:--</span>
+            </div>
+            <div class="prayer-card glass" id="card-isha">
+                <span class="prayer-name" data-i18n="isha">عیشا</span>
+                <span class="prayer-time" dir="ltr" id="time-isha">--:--</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const i18n = {
+            sorani: {
+                appTitle: "کاتەکانی نوێژ",
+                nextPrayer: "نوێژی داهاتوو",
+                timeLeft: "ماوە بۆ بانگ",
+                fajr: "بەیانی",
+                dhuhr: "نیوەڕۆ",
+                asr: "عەسر",
+                maghrib: "مەغریب",
+                isha: "عیشا",
+                cities: {
+                    "Sulaymaniyah": "سلێمانی",
+                    "Erbil": "هەولێر",
+                    "Duhok": "دهۆک",
+                    "Kirkuk": "کەرکووک"
+                }
+            },
+            badini: {
+                appTitle: "دەمێن نڤێژێ",
+                nextPrayer: "نڤێژا داهاتی",
+                timeLeft: "دەمێ مای",
+                fajr: "سپێدە",
+                dhuhr: "نیڤرۆ",
+                asr: "عەسر",
+                maghrib: "مەغریب",
+                isha: "عیشا",
+                cities: {
+                    "Sulaymaniyah": "سلێمانی",
+                    "Erbil": "هەولێر",
+                    "Duhok": "دهۆک",
+                    "Kirkuk": "کەرکووک"
+                }
+            }
+        };
+
+        let currentCity = 'Sulaymaniyah';
+        let currentDialect = 'sorani';
+        let timings = {};
+        let activeTimer = null;
+        let isFetching = false;
+
+        const prayerKeys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+
+        const citySelect = document.getElementById('city-select');
+        const dialectSelect = document.getElementById('dialect-select');
+        const loader = document.getElementById('loader');
+
+        citySelect.addEventListener('change', (e) => {
+            currentCity = e.target.value;
+            fetchData();
+        });
+
+        dialectSelect.addEventListener('change', (e) => {
+            currentDialect = e.target.value;
+            applyTranslations();
+            updateCityDropdownNames();
+            highlightNextPrayer();
+        });
+
+        function parseTime(timeStr) {
+            const [h, m] = timeStr.trim().split(':');
+            const d = new Date();
+            d.setHours(parseInt(h, 10), parseInt(m, 10), 0, 0);
+            return d;
+        }
+
+        async function fetchData() {
+            if(isFetching) return;
+            isFetching = true;
+            loader.style.display = 'flex';
+            loader.style.opacity = '1';
+            
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${currentCity}&country=Iraq`);
+                const json = await res.json();
+                const data = json.data;
+
+                timings = {
+                    fajr: data.timings.Fajr,
+                    dhuhr: data.timings.Dhuhr,
+                    asr: data.timings.Asr,
+                    maghrib: data.timings.Maghrib,
+                    isha: data.timings.Isha
+                };
+
+                prayerKeys.forEach(key => {
+                    document.getElementById(`time-${key}`).innerText = timings[key];
+                });
+
+                const gregorian = data.date.gregorian;
+                const hijri = data.date.hijri;
+                document.getElementById('gregorian-date').innerText = `${gregorian.day} ${gregorian.month.en} ${gregorian.year}`;
+                
+                const hijriAr = hijri.month.ar;
+                document.getElementById('hijri-date').innerText = `${hijri.day} ${hijriAr} ${hijri.year}`;
+
+                startCountdown();
+            } catch(e) {
+                console.error("Error fetching data:", e);
+            } finally {
+                isFetching = false;
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }
+        }
+
+        function applyTranslations() {
+            const dict = i18n[currentDialect];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+            document.title = dict.appTitle;
+        }
+
+        function updateCityDropdownNames() {
+            const dict = i18n[currentDialect].cities;
+            Array.from(citySelect.options).forEach(opt => {
+                if(dict[opt.value]) {
+                    opt.text = dict[opt.value];
+                }
+            });
+        }
+
+        function getNextPrayerInfo() {
+            if(!timings.fajr) return { key: 'fajr', time: new Date() };
+
+            const now = new Date();
+            for(let key of prayerKeys) {
+                const pTime = parseTime(timings[key]);
+                if(pTime > now) {
+                    return { key, time: pTime };
+                }
+            }
+
+            const tomorrowFajr = parseTime(timings.fajr);
+            tomorrowFajr.setDate(tomorrowFajr.getDate() + 1);
+            return { key: 'fajr', time: tomorrowFajr };
+        }
+
+        function highlightNextPrayer(nextKey) {
+            if(!nextKey) {
+                const info = getNextPrayerInfo();
+                nextKey = info.key;
+            }
+
+            prayerKeys.forEach(key => {
+                const card = document.getElementById(`card-${key}`);
+                if(key === nextKey) card.classList.add('active');
+                else card.classList.remove('active');
+            });
+
+            const translatedName = i18n[currentDialect][nextKey];
+            document.getElementById('next-prayer-name').innerText = translatedName;
+        }
+
+        function startCountdown() {
+            if(activeTimer) clearInterval(activeTimer);
+
+            const tick = () => {
+                const info = getNextPrayerInfo();
+                const now = new Date();
+                let diff = info.time.getTime() - now.getTime();
+
+                if(diff <= 0) {
+                    clearInterval(activeTimer);
+                    setTimeout(() => fetchData(), 1000);
+                    return;
+                }
+
+                highlightNextPrayer(info.key);
+
+                let h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                let s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                const renderSafe = (n) => n.toString().padStart(2, '0');
+                document.getElementById('countdown-timer').innerHTML = `<span dir="ltr">${renderSafe(h)}:${renderSafe(m)}:${renderSafe(s)}</span>`;
+            };
+
+            tick();
+            activeTimer = setInterval(tick, 1000);
+        }
+
+        applyTranslations();
+        updateCityDropdownNames();
+        fetchData();
+        
+    </script>
+</body>
+</html>
